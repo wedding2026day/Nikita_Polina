@@ -186,7 +186,7 @@ form.addEventListener('submit', async (e) => {
 
   const formData = new FormData();
 
-  formData.append('access_key', '765529b4-2dd1-4210-a479-865e64bb3c55');
+  formData.append('access_key', 'f62a7b18-c2a4-4160-9de7-41ee32781fae');
 
   formData.append('fio', form.fio.value);
 
