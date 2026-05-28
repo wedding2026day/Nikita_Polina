@@ -182,19 +182,23 @@ form.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const checkbox = form.querySelector('.block10-checkbox');
-
-  if (!checkbox.checked) {
-    return;
-  }
-
   const formMessage = document.getElementById('formMessage');
 
   const formData = new FormData();
 
   formData.append('access_key', '765529b4-2dd1-4210-a479-865e64bb3c55');
+
   formData.append('fio', form.fio.value);
 
+  formData.append(
+    'attendance',
+    checkbox.checked
+      ? 'Подтвердил присутствие'
+      : 'Не сможет присутствовать'
+  );
+
   try {
+
     const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       body: formData
